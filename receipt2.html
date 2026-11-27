@@ -7,11 +7,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root {
-      --top: #c5e9d7;
-      --left: #d0f2e1;
-      --right: #d0f2e1;
-      --mod: #E2F8EC;
-      --bottom: #FCFEFD;
+        --top: #c5e9d7;       /* Top Light Green */
+        --left: #d0f2e1;      /* Left Mint Green */
+        --right: #d0f2e1;     /* Right Mint Green */
+        --mod: #E2F8EC;       /* Middle Soft Green */
+        --bottom: #FCFEFD;    /* Bottom White / Fade */
     }
 
     @font-face {
@@ -31,46 +31,48 @@
 
     html, body {
       width: 100%;
-      min-height: 100dvh;
+      height: 100%;
+      height: 100dvh;
       background: linear-gradient(135deg, var(--top) 0%, var(--left) 30%, var(--mod) 60%, var(--bottom) 100%);
+      overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow-x: hidden;
     }
 
     .mobile-wrapper {
-      width: 100%;
-      min-height: 100dvh;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
       max-width: 480px;
       background: linear-gradient(180deg, var(--top) 0%, var(--mod) 50%, var(--bottom) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       position: relative;
-      padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)) 20px;
-      overflow-y: auto;
-      overflow-x: hidden;
+      padding: 30px 20px 24px 20px;
+      overflow: hidden;
     }
 
-    /* Top Animation Gif (anim1.gif) */
+    /* Top Animation / Coin Video (anim1.mp4) */
     .top-animation-wrap {
-      width: 120px;
-      height: 120px;
+      width: 110px;
+      height: 110px;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-top: 12px;
-      margin-bottom: 12px;
-      flex-shrink: 0;
+      margin-right: 15px;
+      margin-top: 30px;
+      margin-bottom: 20px;
     }
 
-    .top-animation-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 50%;
-    }
+.top-animation-wrap img {
+  width: 220%;
+  height: 220%;
+  margin-top: 56px;
+  object-fit: contain;
+  border-radius: 50%;
+}
 
     /* Amount Display */
     .amount-display {
@@ -78,20 +80,16 @@
       font-weight: 800;
       -webkit-text-stroke: 0.5px #000000;
       color: #1a1a1a;
-      margin-top: 8px;
+      margin-top: 90px;
       margin-bottom: 6px;
       letter-spacing: -0.5px;
-      text-align: center;
-      flex-shrink: 0;
     }
 
     .success-text {
       font-size: 14.5px;
       font-weight: 500;
       color: #55685e;
-      margin-bottom: 24px;
-      text-align: center;
-      flex-shrink: 0;
+      margin-bottom: 35px;
     }
 
     /* Receiver Logo Badge */
@@ -107,7 +105,6 @@
       margin-bottom: 14px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
       padding: 6px;
-      flex-shrink: 0;
     }
 
     .receiver-logo-badge img {
@@ -124,9 +121,7 @@
       color: #1a1a1a;
       margin-bottom: 6px;
       letter-spacing: 0.2px;
-      text-transform: uppercase;
-      text-align: center;
-      flex-shrink: 0;
+      text-transform: uppercase; /* Yeh line add kar dein */
     }
 
     .receiver-account {
@@ -134,9 +129,6 @@
       font-weight: 500;
       color: #1a1a1ae3;
       letter-spacing: 0.5px;
-      text-align: center;
-      margin-bottom: 24px;
-      flex-shrink: 0;
     }
 
     /* Bottom Action Buttons Container */
@@ -146,9 +138,7 @@
       align-items: center;
       gap: 12px;
       margin-top: auto;
-      padding-top: 12px;
-      padding-bottom: 6px;
-      flex-shrink: 0;
+      padding-bottom: 10px;
     }
 
     .back-home-btn {
@@ -207,148 +197,154 @@
 
   <audio id="successSound" src="anim1.mp3" preload="auto"></audio>
 
-  <div class="mobile-wrapper" id="receiptCard">
-    <!-- Top Animation Gif (anim1.gif) -->
-    <div class="top-animation-wrap">
-      <img src="anim1.gif" alt="Animation">
-    </div>
+<div class="mobile-wrapper" id="receiptCard">
+  
+  <!-- Top Animation Gif (anim1.gif) -->
+ <div class="top-animation-wrap">
+  <img src="anim1.gif" alt="Animation">
+</div>
 
-    <!-- Amount -->
-    <div class="amount-display" id="receiptAmount">Rs. 5.00</div>
-    <div class="success-text">Successfully Sent to</div>
+  <!-- Amount -->
+  <div class="amount-display" id="receiptAmount">Rs. 5.00</div>
+  <div class="success-text">Successfully Sent to</div>
 
-    <!-- Receiver Logo -->
-    <div class="receiver-logo-badge">
-      <img src="raast.png" alt="Receiver Logo" id="receiverLogo">
-    </div>
-
-    <!-- Receiver Name -->
-    <div class="receiver-name" id="receiverName">SHAFQAT ALI AA</div>
-
-    <!-- Masked Account Number -->
-    <div class="receiver-account" id="receiverAccount">PK****************2103</div>
-
-    <!-- Bottom Action Buttons -->
-    <div class="bottom-actions">
-      <a href="index.html" class="back-home-btn">Back to home</a>
-
-      <!-- Share Button -->
-      <button type="button" class="icon-action-btn" id="shareBtn" title="Share Receipt">
-        <svg viewBox="0 0 24 24">
-          <circle cx="18" cy="5" r="3"></circle>
-          <circle cx="6" cy="12" r="3"></circle>
-          <circle cx="18" cy="19" r="3"></circle>
-          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-        </svg>
-      </button>
-
-      <!-- View Details Button -->
-      <button type="button" class="icon-action-btn" onclick="viewDetails()" title="View Details">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00b862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <line x1="16" y1="13" x2="8" y2="13"></line>
-          <line x1="16" y1="17" x2="8" y2="17"></line>
-          <polyline points="10 9 9 9 8 9"></polyline>
-        </svg>
-      </button>
-    </div>
+  <!-- Receiver Logo -->
+  <div class="receiver-logo-badge">
+    <img src="raast.png" alt="Receiver Logo" id="receiverLogo">
   </div>
 
-  <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      const audio = document.getElementById('successSound');
+  <!-- Receiver Name -->
+  <div class="receiver-name" id="receiverName">SHAFQAT ALI AA</div>
+
+  <!-- Masked Account Number -->
+  <div class="receiver-account" id="receiverAccount">PK****************2103</div>
+
+  <!-- Bottom Action Buttons -->
+  <div class="bottom-actions">
+    <a href="index.html" class="back-home-btn">Back to home</a>
+    
+    <!-- Share Button -->
+    <button type="button" class="icon-action-btn" id="shareBtn" title="Share Receipt">
+      <svg viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
+    </button>
+
+    <!-- View Details Button -->
+    <button type="button" class="icon-action-btn" onclick="viewDetails()" title="View Details">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00b862" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+        <polyline points="10 9 9 9 8 9"></polyline>
+      </svg>
+    </button>
+  </div>
+
+</div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    // 1. Set Amount from localStorage
+     const audio = document.getElementById('successSound');
       if (audio) {
-        audio.volume = 0.9;
-        audio.play().catch(err => {
-          console.log("Audio autoplay was restricted:", err);
-        });
-      }
+      audio.volume = 0.9;
+      audio.play().catch(err => {
+      console.log("Audio autoplay was restricted:", err);
+      });
+    }
+    const savedAmount = localStorage.getItem('txAmount') || 'Rs. 5.00';
+    document.getElementById('receiptAmount').innerText = savedAmount;
 
-      const savedAmount = localStorage.getItem('txAmount') || 'Rs. 5.00';
-      document.getElementById('receiptAmount').innerText = savedAmount;
+    // 2. Set Receiver Name
+    const recName = localStorage.getItem('recName') || 'SHAFQAT ALI AA';
+    document.getElementById('receiverName').innerText = recName;
 
-      const recName = localStorage.getItem('recName') || 'SHAFQAT ALI AA';
-      document.getElementById('receiverName').innerText = recName;
-
-      const recBank = (localStorage.getItem('recBank') || 'Raast').toLowerCase();
-      const logoImg = document.getElementById('receiverLogo');
-      if (recBank.includes('raast')) {
-        logoImg.src = 'raast2.png';
-      } else if (recBank.includes('easypaisa')) {
-        logoImg.src = 'elogo.png';
-      } else {
-        logoImg.src = 'bank2.png';
-      }
-
-      const rawAccount = (localStorage.getItem('recAccount') || '03139196058').trim();
-      let formattedAccount = rawAccount;
-
-      if (rawAccount.toUpperCase().startsWith('PK') || rawAccount.length > 16) {
-        if (rawAccount.length >= 4) {
-          const last4 = rawAccount.slice(-4);
-          const middleStars = '*'.repeat(Math.max(0, rawAccount.length - 4));
-          formattedAccount = `PK${middleStars}${last4}`;
-        }
-      } else if (recBank.includes('easypaisa') || recBank.includes('raast') || rawAccount.startsWith('03')) {
-        if (rawAccount.length >= 4) {
-          const last4 = rawAccount.slice(-4);
-          formattedAccount = `+92******${last4}`;
-        }
-      } else {
-        if (rawAccount.length >= 6) {
-          const first2 = rawAccount.slice(0, 2);
-          const last4 = rawAccount.slice(-4);
-          const middleStars = '*'.repeat(Math.max(0, rawAccount.length - 6));
-          formattedAccount = `${first2}${middleStars}${last4}`;
-        }
-      }
-
-      document.getElementById('receiverAccount').innerText = formattedAccount;
-    });
-
-    function viewDetails() {
-      window.location.href = 'receipt.html';
+    // 3. Set Receiver Bank Logo
+    const recBank = (localStorage.getItem('recBank') || 'Raast').toLowerCase();
+    const logoImg = document.getElementById('receiverLogo');
+    if (recBank.includes('raast')) {
+      logoImg.src = 'raast2.png';
+    } else if (recBank.includes('easypaisa')) {
+      logoImg.src = 'elogo.png';
+    } else {
+      logoImg.src = 'bank2.png';
     }
 
-    document.getElementById('shareBtn').addEventListener('click', () => {
-      const receiptElement = document.getElementById('receiptCard');
+    // 4. Account Number Formatting & Masking Conditions
+    const rawAccount = (localStorage.getItem('recAccount') || '03139196058').trim();
+    let formattedAccount = rawAccount;
 
-      html2canvas(receiptElement, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: null
-      }).then(canvas => {
-        canvas.toBlob(async (blob) => {
-          if (!blob) {
-            alert('Image generation failed.');
-            return;
-          }
+    if (rawAccount.toUpperCase().startsWith('PK') || rawAccount.length > 16) {
+      if (rawAccount.length >= 4) {
+        const last4 = rawAccount.slice(-4);
+        const middleStars = '*'.repeat(Math.max(0, rawAccount.length - 4));
+        formattedAccount = `PK${middleStars}${last4}`;
+      }
+    } else if (recBank.includes('easypaisa') || recBank.includes('raast') || rawAccount.startsWith('03')) {
+      if (rawAccount.length >= 4) {
+        const last4 = rawAccount.slice(-4);
+        formattedAccount = `+92******${last4}`;
+      }
+    } else {
+      if (rawAccount.length >= 6) {
+        const first2 = rawAccount.slice(0, 2);
+        const last4 = rawAccount.slice(-4);
+        const middleStars = '*'.repeat(Math.max(0, rawAccount.length - 6));
+        formattedAccount = `${first2}${middleStars}${last4}`;
+      }
+    }
 
-          const file = new File([blob], 'easypaisa-receipt.png', { type: 'image/png' });
+    document.getElementById('receiverAccount').innerText = formattedAccount;
+  });
 
-          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-            try {
-              await navigator.share({
-                title: 'Transaction Receipt',
-                text: `Transaction Receipt`,
-                files: [file]
-              });
-            } catch (err) {
-              if (err.name !== 'AbortError') {
-                console.log('Share error:', err);
-              }
+  function viewDetails() {
+    window.location.href = 'receipt.html';
+  }
+
+  document.getElementById('shareBtn').addEventListener('click', () => {
+    const receiptElement = document.getElementById('receiptCard');
+    
+    html2canvas(receiptElement, {
+      scale: 2, 
+      useCORS: true,
+      backgroundColor: null
+    }).then(canvas => {
+      canvas.toBlob(async (blob) => {
+        if (!blob) {
+          alert('Image generation failed.');
+          return;
+        }
+        
+        const file = new File([blob], 'easypaisa-receipt.png', { type: 'image/png' });
+        
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              title: 'Transaction Receipt',
+              text: `Transaction Receipt`,
+              files: [file]
+            });
+          } catch (err) {
+            if (err.name !== 'AbortError') {
+              console.log('Share error:', err);
             }
-          } else {
-            alert('Your device does not support sharing files.');
           }
-        }, 'image/png');
-      }).catch(err => {
-        console.error('Canvas error:', err);
-        alert('Failed to generate receipt image.');
-      });
+        } else {
+          alert('Your device does not support sharing files.');
+        }
+      }, 'image/png');
+    }).catch(err => {
+      console.error('Canvas error:', err);
+      alert('Failed to generate receipt image.');
     });
-  </script>
+  });
+</script>
+
 </body>
 </html>
